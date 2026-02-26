@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datainc"
+version = "0.1.0"
+description = "Portfolio project: modern data engineering practices (dbt + DuckDB)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+datainc = "datainc.cli:main"
+
+[tool.setuptools]
+packages = ["datainc"]
