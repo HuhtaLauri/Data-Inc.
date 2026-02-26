@@ -1,0 +1,26 @@
+datainc:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DATAINC_DUCKDB_DEV_PATH', 'warehouse/dev.duckdb') }}"
+      schema: dev
+      threads: 2
+      extensions:
+        - parquet
+
+    staging:
+      type: duckdb
+      path: "{{ env_var('DATAINC_DUCKDB_STAGING_PATH', 'warehouse/staging.duckdb') }}"
+      schema: staging
+      threads: 2
+      extensions:
+        - parquet
+
+    prod:
+      type: duckdb
+      path: "{{ env_var('DATAINC_DUCKDB_PROD_PATH', 'warehouse/prod.duckdb') }}"
+      schema: prod
+      threads: 4
+      extensions:
+        - parquet
