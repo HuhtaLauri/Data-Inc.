@@ -37,6 +37,8 @@ sources:
             tests: [not_null]
           - name: account_id
             tests: [not_null]
+          - name: plan_id
+            description: "Blank when canceled (generator behavior)."
           - name: dt
             tests: [not_null]
 

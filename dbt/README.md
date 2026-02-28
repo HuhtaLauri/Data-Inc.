@@ -32,4 +32,7 @@ Example:
 ```bash
 dbt debug --project-dir dbt --target dev
 dbt build --project-dir dbt --target dev
+
+# Build just the revenue mart
+dbt build --project-dir dbt --target dev --select fct_mrr_daily
 ```

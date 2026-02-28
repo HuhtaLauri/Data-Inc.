@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fct_mrr_daily
+    description: "Daily MRR per account based on the subscription snapshot and plan catalog."
+    columns:
+      - name: snapshot_date
+        tests: [not_null]
+      - name: account_id
+        tests: [not_null]
+      - name: subscription_id
+        tests: [not_null]
+      - name: mrr_usd
+        tests: [not_null]
