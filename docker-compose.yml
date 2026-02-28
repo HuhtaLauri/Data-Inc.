@@ -1,0 +1,79 @@
+services:
+  garage:
+    image: dxflrs/garage:v1.0.1
+    container_name: garage
+    restart: unless-stopped
+    networks:
+      - datainc
+    ports:
+      - "3900:3900"  # S3 API
+      - "3901:3901"  # RPC
+      - "3902:3902"  # Admin API
+      - "3903:3903"  # Web
+    volumes:
+      - garage-data:/var/lib/garage/data
+      - garage-meta:/var/lib/garage/meta
+      - ./garage/garage.toml:/etc/garage.toml
+    environment:
+      - GARAGE_LOG_LEVEL=info
+
+  nessie:
+    image: ghcr.io/projectnessie/nessie:latest
+    container_name: nessie
+    restart: unless-stopped
+    networks:
+      - datainc
+    ports:
+      - "19120:19120"
+    volumes:
+      - nessie-data:/var/lib/nessie
+    environment:
+      - QUARKUS_HTTP_PORT=19120
+      - nessie.version.store.type=ROCKSDB
+      - nessie.version.store.persist.rocks.db-path=/var/lib/nessie/rocks
+
+  spark:
+    build:
+      context: ./spark
+      dockerfile: Dockerfile
+    container_name: spark
+    restart: unless-stopped
+    networks:
+      - datainc
+    ports:
+      - "4040:4040"
+      - "8888:8888"
+    volumes:
+      - ./spark/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
+      - ./notebooks:/home/spark/notebooks
+
+  spark-thrift:
+    build:
+      context: ./spark
+      dockerfile: Dockerfile
+    container_name: spark-thrift
+    restart: unless-stopped
+    networks:
+      - datainc
+    ports:
+      - "10000:10000"
+      - "4041:4040"    # different host port to avoid clash with notebook spark UI
+    volumes:
+      - ./spark/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        /opt/spark/sbin/start-thriftserver.sh \
+          --hiveconf hive.server2.thrift.bind.host=0.0.0.0 \
+          --hiveconf hive.server2.thrift.port=10000 && \
+        tail -f /opt/spark/logs/*
+
+
+volumes:
+  garage-data:
+  garage-meta:
+  nessie-data:
+
+networks:
+  datainc:
+    driver: bridge
