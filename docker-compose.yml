@@ -26,11 +26,10 @@ services:
     ports:
       - "19120:19120"
     volumes:
-      - nessie-data:/var/lib/nessie
+      - ./nessie/data:/var/lib/nessie
+      - ./nessie/nessie.properties:/deployments/config/application.properties
     environment:
       - QUARKUS_HTTP_PORT=19120
-      - nessie.version.store.type=ROCKSDB
-      - nessie.version.store.persist.rocks.db-path=/var/lib/nessie/rocks
 
   spark:
     build:
@@ -72,7 +71,6 @@ services:
 volumes:
   garage-data:
   garage-meta:
-  nessie-data:
 
 networks:
   datainc:
