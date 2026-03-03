@@ -25,3 +25,4 @@ dbt/logs/
 
 notebooks
 .env
+logs

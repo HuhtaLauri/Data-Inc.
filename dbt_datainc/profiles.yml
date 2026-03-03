@@ -1,0 +1,14 @@
+dbt_datainc:
+  outputs:
+    dev:
+      type: spark
+      method: thrift
+      schema: raw
+      host: localhost
+      port: 10000
+      poll_interval: 5
+      query_retries: 3
+      query_timeout: 6000
+      threads: 1
+  target: dev
+
